@@ -7,206 +7,425 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@500;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            paper: '#F7F3EB',
-            parchment: '#EFE9DD',
-            card: '#FFFDF9',
-            ink: '#1E1B18',
-            inkMuted: '#635B52',
-            vermilion: '#A63A2A',
-            vermilionDark: '#82291C',
-            jade: '#2E5A4C',
-            jadeDark: '#204237',
-            ochre: '#9A7234',
-            hairline: '#E2D9C8'
+            paper: 'var(--bg-paper)',
+            parchment: 'var(--bg-parchment)',
+            card: 'var(--bg-card)',
+            ink: 'var(--text-ink)',
+            inkMuted: 'var(--text-muted)',
+            vermilion: 'var(--accent-vermilion)',
+            vermilionDark: 'var(--accent-vermilion-dark)',
+            jade: 'var(--accent-jade)',
+            jadeDark: 'var(--accent-jade-dark)',
+            ochre: 'var(--accent-ochre)',
+            hairline: 'var(--border-hairline)'
           },
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Playfair Display', 'serif'],
-            zh: ['Noto Serif SC', 'serif']
+            sans: ['Inter', 'Noto Sans SC', 'sans-serif'],
+            display: ['var(--font-display)', 'serif'],
+            zh: ['var(--font-zh)', 'serif']
           },
           boxShadow: {
-            editorial: '0 6px 24px -4px rgba(30, 27, 24, 0.06), 0 1px 3px rgba(30, 27, 24, 0.04)',
-            soft: '0 2px 8px rgba(30, 27, 24, 0.04)'
+            editorial: '0 8px 28px -4px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05)',
+            soft: '0 2px 10px rgba(0, 0, 0, 0.05)'
           }
         }
       }
     };
   </script>
   <style>
+    :root,
+    [data-theme="parchment"] {
+      --bg-paper: #F6F1E7;
+      --bg-parchment: #EBE3D3;
+      --bg-card: #FFFDF9;
+      --text-ink: #181614;
+      --text-muted: #524B42;
+      --accent-vermilion: #A63A2A;
+      --accent-vermilion-dark: #7E2619;
+      --accent-jade: #235344;
+      --accent-jade-dark: #183B30;
+      --accent-ochre: #8C6426;
+      --border-hairline: #DCD1BE;
+      --dot-color: rgba(140, 100, 38, 0.07);
+      --font-scale: 1;
+      --font-display: 'Playfair Display', 'Noto Serif SC', serif;
+      --font-zh: 'Noto Serif SC', 'Noto Sans SC', serif;
+      --zh-weight: 700;
+    }
+
+    [data-theme="daylight"] {
+      --bg-paper: #F4F5F7;
+      --bg-parchment: #E6E9EF;
+      --bg-card: #FFFFFF;
+      --text-ink: #111111;
+      --text-muted: #454A54;
+      --accent-vermilion: #B82E1E;
+      --accent-vermilion-dark: #8C1F12;
+      --accent-jade: #1B5E4B;
+      --accent-jade-dark: #124234;
+      --accent-ochre: #8F6018;
+      --border-hairline: #D5DAE2;
+      --dot-color: rgba(17, 17, 17, 0.04);
+    }
+
+    [data-theme="night"] {
+      --bg-paper: #121316;
+      --bg-parchment: #1C1F26;
+      --bg-card: #181A20;
+      --text-ink: #F3EFE6;
+      --text-muted: #B4AEA2;
+      --accent-vermilion: #E56B58;
+      --accent-vermilion-dark: #C24E3C;
+      --accent-jade: #57B898;
+      --accent-jade-dark: #3C9477;
+      --accent-ochre: #E0AE58;
+      --border-hairline: #2C303A;
+      --dot-color: rgba(243, 239, 230, 0.035);
+    }
+
+    [data-font-style="sans"] {
+      --font-display: 'Inter', 'Noto Sans SC', sans-serif;
+      --font-zh: 'Noto Sans SC', 'Inter', sans-serif;
+    }
+
+    [data-hanzi-bold="true"] {
+      --zh-weight: 900;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      overflow-x: hidden;
+    }
+
     body {
-      background-color: #F7F3EB;
-      color: #1E1B18;
-      background-image: radial-gradient(rgba(154, 114, 52, 0.07) 1px, transparent 0);
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 0);
       background-size: 24px 24px;
+      overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
+
+    .font-zh {
+      font-weight: var(--zh-weight);
+    }
+
+    .hide-pinyin .pinyin-text {
+      display: none !important;
+    }
+
     .seal-stamp {
-      border: 1.5px solid #A63A2A;
-      background: rgba(166, 58, 42, 0.05);
-      box-shadow: inset 0 0 0 1px rgba(166, 58, 42, 0.22);
+      border: 1.5px solid var(--accent-vermilion);
+      background: color-mix(in srgb, var(--accent-vermilion) 8%, transparent);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-vermilion) 25%, transparent);
     }
+
     .btn-editorial {
+      min-height: 40px;
       transition: transform 0.12s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
     }
     .btn-editorial:active {
       transform: translateY(1px);
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    .drawer-backdrop {
+      background-color: rgba(10, 11, 14, 0.55);
+      backdrop-filter: blur(3px);
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans text-ink antialiased selection:bg-vermilion/15 selection:text-ink">
+<body class="min-h-screen flex flex-col font-sans text-ink antialiased selection:bg-vermilion/20 selection:text-ink">
 
   <!-- ===================================================================== -->
-  <!-- EDITORIAL HERO BANNER & NAVIGATION HEADER                             -->
+  <!-- MINIMAL STICKY TOP BAR                                                -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-hairline">
-    <!-- Decorative Ink-Wash & Lattice Hero Artwork -->
-    <div class="relative overflow-hidden border-b border-hairline/80 bg-card/80">
-      <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-45" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="inkMist" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#2E5A4C" stop-opacity="0.06" />
-            <stop offset="50%" stop-color="#9A7234" stop-opacity="0.05" />
-            <stop offset="100%" stop-color="#A63A2A" stop-opacity="0.07" />
-          </linearGradient>
-          <pattern id="latticeGrid" width="36" height="36" patternUnits="userSpaceOnUse">
-            <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#E2D9C8" stroke-width="0.7" />
-            <path d="M 18 0 L 18 36 M 0 18 L 36 18" fill="none" stroke="#E2D9C8" stroke-width="0.35" stroke-dasharray="2 3" />
-          </pattern>
-        </defs>
-        <rect width="1200" height="180" fill="url(#latticeGrid)" />
-        <rect width="1200" height="180" fill="url(#inkMist)" />
-        <!-- Distant Ink-Wash Mountain Silhouette -->
-        <path d="M0 165 Q 160 115, 310 145 T 640 120 T 960 140 T 1200 110 L 1200 180 L 0 180 Z" fill="#2E5A4C" fill-opacity="0.07" />
-        <path d="M0 175 Q 240 135, 480 155 T 920 130 T 1200 148 L 1200 180 L 0 180 Z" fill="#1E1B18" fill-opacity="0.05" />
-        <!-- Traditional Corner Fretwork -->
-        <path d="M 14 14 L 54 14 L 54 24 L 24 24 L 24 54 L 14 54 Z" fill="none" stroke="#A63A2A" stroke-width="1.1" stroke-opacity="0.45" />
-        <path d="M 1186 14 L 1146 14 L 1146 24 L 1176 24 L 1176 54 L 1186 54 Z" fill="none" stroke="#A63A2A" stroke-width="1.1" stroke-opacity="0.45" />
-      </svg>
+  <header class="sticky top-0 z-40 bg-card/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <!-- Left: Study Sidebar Toggle + Brand Mark -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button onclick="openLeftSidebar()" aria-label="Open Navigation and Study Menu"
+          class="btn-editorial w-11 h-11 rounded-xl bg-paper border border-hairline hover:border-vermilion flex items-center justify-center shrink-0 text-ink">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="16" y2="12" />
+            <line x1="3" y1="18" x2="19" y2="18" />
+          </svg>
+        </button>
 
-      <div class="relative max-w-6xl mx-auto px-3 sm:px-6 py-3 sm:py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <!-- Brand Mark & Editorial Title -->
-        <div class="flex items-center gap-3 sm:gap-3.5">
-          <div class="seal-stamp w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0 select-none">
-            <span class="font-zh text-vermilion font-bold text-lg sm:text-xl tracking-tighter leading-none">夏醉</span>
+        <button onclick="switchTab('lexicon')" class="flex items-center gap-2.5 text-left min-w-0 group">
+          <div class="seal-stamp w-9 h-9 rounded-lg flex items-center justify-center shrink-0 select-none">
+            <span class="font-zh text-vermilion font-bold text-sm leading-none">夏醉</span>
           </div>
-          <div>
-            <div class="flex items-baseline gap-2.5 flex-wrap">
-              <h1 class="font-zh font-bold text-lg sm:text-2xl text-ink tracking-tight leading-none">
-                夏醉的中文手记
-              </h1>
-              <span class="font-display italic text-sm sm:text-base text-vermilion font-semibold">
-                Xiàzuì’s Field Notes
-              </span>
+          <div class="truncate">
+            <div class="flex items-baseline gap-2 truncate">
+              <span class="font-zh font-bold text-base sm:text-lg text-ink tracking-tight truncate">夏醉的中文手记</span>
+              <span class="hidden sm:inline font-display italic text-sm text-vermilion font-semibold">Xiàzuì’s Field Notes</span>
             </div>
-            <div class="flex flex-wrap items-center gap-2 text-[11px] text-inkMuted mt-1.5">
-              <span id="scholarRankBadge" class="font-semibold text-jade">Rank: 童生 Apprentice</span>
-              <span class="text-hairline">|</span>
-              <span id="xpCounterBadge" class="font-mono font-semibold text-ink">0 XP</span>
-              <span class="text-hairline">|</span>
-              <span id="streakBadge" class="font-semibold text-ochre inline-flex items-center gap-1">
-                <svg class="w-3.5 h-3.5 stroke-ochre" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-                <span>1d Streak</span>
-              </span>
+            <div id="topActiveSectionLabel" class="text-[11px] font-medium text-inkMuted truncate">
+              词库总览 · Spoken &amp; Written Lexicon
             </div>
           </div>
-        </div>
-
-        <!-- Sleek Compact Utility Pill Bar -->
-        <div class="flex items-center gap-2 self-start md:self-auto">
-          <div class="inline-flex items-center bg-card border border-hairline rounded-full p-1 shadow-soft">
-            <button id="speedToggleBtn" onclick="toggleSpeechSpeed()"
-              class="btn-editorial px-2.5 py-1 rounded-full text-xs font-semibold text-ink hover:bg-parchment inline-flex items-center gap-1.5"
-              title="Toggle speech playback rate">
-              <svg class="w-3.5 h-3.5 stroke-vermilion" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-              <span id="speedLabel">1.0x</span>
-            </button>
-            <span class="w-px h-4 bg-hairline mx-0.5"></span>
-            <button onclick="speakChinese('你好呀，今天过得怎么样？', 'Voice Check')"
-              class="btn-editorial px-2.5 py-1 rounded-full text-xs font-semibold text-jade hover:bg-parchment">
-              Audio Test
-            </button>
-            <span class="w-px h-4 bg-hairline mx-0.5"></span>
-            <button onclick="toggleTimerDrawer()"
-              class="btn-editorial px-2.5 py-1 rounded-full text-xs font-semibold text-ink hover:bg-parchment inline-flex items-center gap-1.5"
-              title="Toggle Study Timer">
-              <svg class="w-3.5 h-3.5 stroke-jade" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/></svg>
-              <span id="timerDisplay" class="font-mono font-bold">25:00</span>
-            </button>
-          </div>
-        </div>
+        </button>
       </div>
 
-      <!-- Collapsible Study & Tea Timer Drawer -->
-      <div id="timerDrawer" class="hidden border-t border-hairline bg-parchment/75">
-        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2">
-            <span class="font-semibold text-ink">Study &amp; Tea Steep Session:</span>
-            <span id="timerModeLabel" class="px-2 py-0.5 rounded-full bg-jade/15 text-jade font-semibold">25m Focus</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <button id="timerToggleBtn" onclick="toggleTimer()" class="btn-editorial px-3 py-1 rounded-lg bg-jade text-card font-semibold">Start</button>
-            <button onclick="switchTimerMode()" class="btn-editorial px-3 py-1 rounded-lg bg-card border border-hairline text-ink font-semibold">Switch 25m / 5m</button>
-            <button onclick="toggleTimerDrawer()" class="px-2 py-1 text-inkMuted hover:text-ink font-semibold">Hide</button>
-          </div>
-        </div>
+      <!-- Right: Voice Speed Pill + Display Settings Gear -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="speedToggleBtn" onclick="toggleSpeechSpeed()"
+          class="btn-editorial px-3 h-11 rounded-xl bg-paper border border-hairline hover:border-jade text-xs font-bold text-ink inline-flex items-center gap-1.5"
+          title="Toggle speech playback rate">
+          <svg class="w-4 h-4 stroke-vermilion shrink-0" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <span id="speedLabel">1.0x</span>
+        </button>
+
+        <button onclick="openRightSettings()" aria-label="Open Display and Font Settings"
+          class="btn-editorial px-3 h-11 rounded-xl bg-paper border border-hairline hover:border-vermilion text-xs font-bold text-ink inline-flex items-center gap-1.5"
+          title="Display, Dark Mode & Font Settings">
+          <svg class="w-4 h-4 stroke-ink shrink-0" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span class="hidden sm:inline">Display</span>
+        </button>
       </div>
-    </div>
-
-    <!-- Primary Editorial Navigation Bar (Custom Vector SVG Icons) -->
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2">
-      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="Study Sections">
-        <button data-tab="lexicon" onclick="switchTab('lexicon')"
-          class="nav-pill btn-editorial shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition inline-flex items-center gap-2">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          <span>词库 · Lexicon</span>
-          <span id="navTotalCount" class="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-black/10">0</span>
-        </button>
-
-        <button data-tab="grammar" onclick="switchTab('grammar')"
-          class="nav-pill btn-editorial shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition inline-flex items-center gap-2">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4M17.5 10v4"/></svg>
-          <span>造句 · Sentence Lab (32)</span>
-        </button>
-
-        <button data-tab="chitchat" onclick="switchTab('chitchat')"
-          class="nav-pill btn-editorial shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition inline-flex items-center gap-2">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          <span>聊天 · Friend Chat</span>
-        </button>
-
-        <button data-tab="tones" onclick="switchTab('tones')"
-          class="nav-pill btn-editorial shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition inline-flex items-center gap-2">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2.5-5 5.5-5 8 0s5.5 5 8 0 4-3 4-3"/><path d="M2 18h20"/></svg>
-          <span>声调与量词 · Tones</span>
-        </button>
-
-        <button data-tab="strokes" onclick="switchTab('strokes')"
-          class="nav-pill btn-editorial shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition inline-flex items-center gap-2">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
-          <span>临摹 · Calligraphy</span>
-        </button>
-
-        <button data-tab="exam" onclick="switchTab('exam')"
-          class="nav-pill btn-editorial shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition inline-flex items-center gap-2">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 6v6c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V6l-8-4z"/><path d="M9 12l2 2 4-4"/></svg>
-          <span>考场 · Exam</span>
-        </button>
-      </nav>
     </div>
   </header>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OUT LEFT NAVIGATION, PROGRESS & STUDY TIMER SIDEBAR             -->
+  <!-- ===================================================================== -->
+  <div id="leftSidebarOverlay" onclick="closeLeftSidebar()" class="fixed inset-0 z-50 hidden drawer-backdrop transition-opacity"></div>
+  <aside id="leftSidebarDrawer" aria-label="Primary Navigation Sidebar"
+    class="fixed top-0 left-0 bottom-0 z-50 w-[84vw] max-w-[320px] bg-card border-r border-hairline shadow-2xl transform -translate-x-full transition-transform duration-200 ease-out flex flex-col">
+    <div class="p-4 border-b border-hairline flex items-center justify-between gap-2 bg-paper/60">
+      <div class="flex items-center gap-2.5">
+        <div class="seal-stamp w-9 h-9 rounded-lg flex items-center justify-center shrink-0">
+          <span class="font-zh text-vermilion font-bold text-sm">夏醉</span>
+        </div>
+        <div>
+          <div class="font-zh font-bold text-sm text-ink">夏醉的中文手记</div>
+          <div class="font-display italic text-xs text-vermilion">Study Index &amp; Desk</div>
+        </div>
+      </div>
+      <button onclick="closeLeftSidebar()" aria-label="Close Navigation Sidebar"
+        class="btn-editorial w-10 h-10 rounded-xl bg-card border border-hairline text-inkMuted hover:text-ink flex items-center justify-center">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-3.5 space-y-5">
+      <!-- Rank & XP Card -->
+      <div class="bg-paper border border-hairline rounded-xl p-3 space-y-1.5">
+        <div class="flex items-center justify-between text-xs">
+          <span id="scholarRankBadge" class="font-bold text-jade">Rank: 童生 Apprentice</span>
+          <span id="streakBadge" class="font-semibold text-ochre inline-flex items-center gap-1">
+            <svg class="w-3.5 h-3.5 stroke-ochre" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+            <span>1d Streak</span>
+          </span>
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-inkMuted">
+          <span id="xpCounterBadge" class="font-mono font-bold text-ink">0 XP</span>
+          <span id="sidebarVaultBadge" class="font-mono">6,200+ entries</span>
+        </div>
+      </div>
+
+      <!-- 6 Section Navigation Links -->
+      <nav class="space-y-1.5" aria-label="Sections">
+        <div class="px-2 text-[10px] font-bold uppercase tracking-widest text-inkMuted">Study Modules</div>
+
+        <button data-tab="lexicon" onclick="switchTab('lexicon'); closeLeftSidebar();"
+          class="nav-pill btn-editorial w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold border flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-2.5">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>Lexicon · 词库</span>
+          </span>
+          <span id="navTotalCount" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-black/10">0</span>
+        </button>
+
+        <button data-tab="chitchat" onclick="switchTab('chitchat'); closeLeftSidebar();"
+          class="nav-pill btn-editorial w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold border flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-2.5">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>Friend Chat · 聊天</span>
+          </span>
+          <span class="text-[10px] opacity-75">Dialogues</span>
+        </button>
+
+        <button data-tab="grammar" onclick="switchTab('grammar'); closeLeftSidebar();"
+          class="nav-pill btn-editorial w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold border flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-2.5">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4M17.5 10v4"/></svg>
+            <span>Sentence Lab · 造句</span>
+          </span>
+          <span class="text-[10px] font-mono opacity-80">32 Rules</span>
+        </button>
+
+        <button data-tab="tones" onclick="switchTab('tones'); closeLeftSidebar();"
+          class="nav-pill btn-editorial w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold border flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-2.5">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2.5-5 5.5-5 8 0s5.5 5 8 0 4-3 4-3"/><path d="M2 18h20"/></svg>
+            <span>Tones &amp; Classifiers · 声调</span>
+          </span>
+        </button>
+
+        <button data-tab="strokes" onclick="switchTab('strokes'); closeLeftSidebar();"
+          class="nav-pill btn-editorial w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold border flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-2.5">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+            <span>Calligraphy · 临摹</span>
+          </span>
+          <span class="text-[10px] opacity-75">Mi-Zi-Ge</span>
+        </button>
+
+        <button data-tab="exam" onclick="switchTab('exam'); closeLeftSidebar();"
+          class="nav-pill btn-editorial w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold border flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-2.5">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 6v6c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V6l-8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+            <span>Proficiency Exam · 考场</span>
+          </span>
+        </button>
+      </nav>
+
+      <!-- Study & Tea Timer inside Sidebar -->
+      <div class="bg-paper border border-hairline rounded-xl p-3 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-inkMuted inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 stroke-jade" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/></svg>
+            <span>Study &amp; Tea Timer</span>
+          </span>
+          <span id="timerModeLabel" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-jade/15 text-jade">25m Focus</span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span id="timerDisplay" class="font-mono text-xl font-extrabold text-ink">25:00</span>
+          <div class="flex items-center gap-1.5">
+            <button id="timerToggleBtn" onclick="toggleTimer()" class="btn-editorial px-3 py-1.5 rounded-lg bg-jade text-card text-xs font-bold">Start</button>
+            <button onclick="switchTimerMode()" class="btn-editorial px-2.5 py-1.5 rounded-lg bg-card border border-hairline text-xs font-semibold text-ink">25/5m</button>
+          </div>
+        </div>
+        <button onclick="speakChinese('你好呀，今天过得怎么样？', 'Voice Check')"
+          class="btn-editorial w-full py-2 rounded-lg bg-card border border-hairline hover:border-vermilion text-xs font-semibold text-ink">
+          Test Mandarin Voice Output
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OUT RIGHT DISPLAY & READING SETTINGS DRAWER                     -->
+  <!-- ===================================================================== -->
+  <div id="rightSettingsOverlay" onclick="closeRightSettings()" class="fixed inset-0 z-50 hidden drawer-backdrop transition-opacity"></div>
+  <aside id="rightSettingsDrawer" aria-label="Display and Legibility Settings"
+    class="fixed top-0 right-0 bottom-0 z-50 w-[86vw] max-w-[340px] bg-card border-l border-hairline shadow-2xl transform translate-x-full transition-transform duration-200 ease-out flex flex-col">
+    <div class="p-4 border-b border-hairline flex items-center justify-between gap-2 bg-paper/60">
+      <div>
+        <h2 class="font-display font-bold text-base text-ink">Display &amp; Reading</h2>
+        <p class="text-[11px] text-inkMuted">Customize theme contrast, scale &amp; fonts</p>
+      </div>
+      <button onclick="closeRightSettings()" aria-label="Close Display Settings"
+        class="btn-editorial w-10 h-10 rounded-xl bg-card border border-hairline text-inkMuted hover:text-ink flex items-center justify-center">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-4 space-y-5">
+      <!-- Theme Selector -->
+      <div class="space-y-2">
+        <label class="block text-[11px] font-bold uppercase tracking-wider text-inkMuted">Color Theme &amp; Contrast</label>
+        <div class="grid grid-cols-1 gap-2">
+          <button onclick="setDisplayTheme('parchment')" id="themeBtn-parchment"
+            class="theme-opt-btn btn-editorial p-3 rounded-xl border text-left flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-full border border-black/20 shrink-0" style="background:#F6F1E7"></span>
+              <div>
+                <div class="text-xs font-bold">Parchment (Warm Paper)</div>
+                <div class="text-[10px] opacity-75">High-contrast dark ink on cream</div>
+              </div>
+            </div>
+            <span class="theme-active-dot text-[10px] font-bold uppercase">Active</span>
+          </button>
+
+          <button onclick="setDisplayTheme('daylight')" id="themeBtn-daylight"
+            class="theme-opt-btn btn-editorial p-3 rounded-xl border text-left flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-full border border-black/20 shrink-0" style="background:#FFFFFF"></span>
+              <div>
+                <div class="text-xs font-bold">Daylight (Crisp White)</div>
+                <div class="text-[10px] opacity-75">Maximum daylight sharpness</div>
+              </div>
+            </div>
+            <span class="theme-active-dot text-[10px] font-bold uppercase">Active</span>
+          </button>
+
+          <button onclick="setDisplayTheme('night')" id="themeBtn-night"
+            class="theme-opt-btn btn-editorial p-3 rounded-xl border text-left flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-full border border-white/25 shrink-0" style="background:#121316"></span>
+              <div>
+                <div class="text-xs font-bold">Night Ink (Dark Mode)</div>
+                <div class="text-[10px] opacity-75">Deep charcoal with bright ivory text</div>
+              </div>
+            </div>
+            <span class="theme-active-dot text-[10px] font-bold uppercase">Active</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Font Size Scale -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label class="text-[11px] font-bold uppercase tracking-wider text-inkMuted">Text &amp; Hanzi Size</label>
+          <span id="fontScaleLabel" class="text-xs font-mono font-bold text-vermilion">100% (M)</span>
+        </div>
+        <div class="grid grid-cols-4 gap-2">
+          <button onclick="setFontScale(0.92)" data-scale="0.92" class="scale-opt-btn btn-editorial py-2.5 rounded-xl border text-xs font-bold">S</button>
+          <button onclick="setFontScale(1)" data-scale="1" class="scale-opt-btn btn-editorial py-2.5 rounded-xl border text-xs font-bold">M</button>
+          <button onclick="setFontScale(1.14)" data-scale="1.14" class="scale-opt-btn btn-editorial py-2.5 rounded-xl border text-xs font-bold">L</button>
+          <button onclick="setFontScale(1.28)" data-scale="1.28" class="scale-opt-btn btn-editorial py-2.5 rounded-xl border text-xs font-bold">XL</button>
+        </div>
+      </div>
+
+      <!-- Font Family Style -->
+      <div class="space-y-2">
+        <label class="block text-[11px] font-bold uppercase tracking-wider text-inkMuted">Typography Style</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="setFontStyle('serif')" id="fontStyleBtn-serif" class="btn-editorial p-2.5 rounded-xl border text-xs font-bold text-center">
+            <span class="font-serif block text-sm">宋体 Serif</span>
+            <span class="text-[10px] opacity-75">Book Editorial</span>
+          </button>
+          <button onclick="setFontStyle('sans')" id="fontStyleBtn-sans" class="btn-editorial p-2.5 rounded-xl border text-xs font-bold text-center">
+            <span class="font-sans block text-sm">黑体 Sans</span>
+            <span class="text-[10px] opacity-75">Clean Modern</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Extra Readability Toggles -->
+      <div class="space-y-2 pt-2 border-t border-hairline">
+        <label class="block text-[11px] font-bold uppercase tracking-wider text-inkMuted">Reading Helpers</label>
+
+        <button onclick="toggleHanziBold()" id="hanziBoldToggleBtn"
+          class="btn-editorial w-full p-3 rounded-xl bg-paper border border-hairline flex items-center justify-between text-xs font-bold text-ink">
+          <span>Extra-Bold Hanzi Characters</span>
+          <span id="hanziBoldState" class="px-2 py-0.5 rounded-full text-[10px]">OFF</span>
+        </button>
+
+        <button onclick="togglePinyinVisibility()" id="pinyinToggleBtn"
+          class="btn-editorial w-full p-3 rounded-xl bg-paper border border-hairline flex items-center justify-between text-xs font-bold text-ink">
+          <span>Show Pinyin Guides</span>
+          <span id="pinyinStateLabel" class="px-2 py-0.5 rounded-full text-[10px]">ON</span>
+        </button>
+      </div>
+    </div>
+  </aside>
 
   <!-- Subtle Notification Banner -->
   <div id="toastBanner" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden bg-ink text-card px-4 py-2.5 rounded-full shadow-editorial text-xs sm:text-sm font-medium max-w-[92vw] text-center border border-hairline/20"></div>
@@ -214,242 +433,233 @@
   <!-- ===================================================================== -->
   <!-- MAIN WORKSPACE                                                        -->
   <!-- ===================================================================== -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
 
     <!-- =================================================================== -->
-    <!-- TAB 1: LEXICON WITH COLLAPSIBLE FILTER DRAWER                       -->
+    <!-- TAB 1: 6,200+ LEXICON & SENTENCE VAULT (词库)                       -->
     <!-- =================================================================== -->
     <section id="view-lexicon" class="space-y-4">
-      <!-- Clean Search & Collapsible Drawer Header -->
-      <div class="bg-card border border-hairline rounded-2xl p-4 sm:p-5 shadow-editorial space-y-3.5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <div>
-            <h2 class="font-display font-bold text-xl sm:text-2xl text-ink">
-              词库总览 · Spoken &amp; Written Lexicon
-            </h2>
-            <p class="text-xs text-inkMuted mt-0.5">
-              <span id="vaultTotalBadge" class="font-mono font-semibold text-vermilion">0 entries</span> indexed across everyday friend chat, polite speech, formal writing, and idioms.
+      <!-- Editorial Hero Card with Custom Vector Landscape & Latticework -->
+      <div class="relative overflow-hidden bg-card border border-hairline rounded-2xl p-4 sm:p-6 shadow-editorial">
+        <svg class="pointer-events-none absolute right-0 top-0 h-full w-64 sm:w-96 opacity-[0.08] text-vermilion" viewBox="0 0 320 180" fill="none">
+          <path d="M180 180 L235 85 L270 130 L295 70 L320 180 Z" fill="currentColor"/>
+          <path d="M110 180 L175 105 L230 180 Z" fill="currentColor" opacity="0.6"/>
+          <circle cx="265" cy="42" r="18" stroke="currentColor" stroke-width="2"/>
+          <path d="M20 20 H100 V100 H20 Z M40 20 V100 M60 20 V100 M80 20 V100 M20 40 H100 M20 60 H100 M20 80 H100" stroke="currentColor" stroke-width="1"/>
+        </svg>
+
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-vermilion/10 text-vermilion text-[11px] font-bold uppercase tracking-wider">词库总览 · Archival Vault</span>
+              <span id="vaultTotalBadge" class="px-2.5 py-0.5 rounded-full bg-jade/12 text-jade text-[11px] font-mono font-bold">6,200+ entries</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-paper border border-hairline text-[11px] font-semibold text-inkMuted">
+                Mastered: <strong id="masteredSummaryBadge" class="text-jade">0</strong>
+              </span>
+            </div>
+            <h1 class="font-display font-bold text-xl sm:text-2xl text-ink">
+              Everyday Friend Chitchat to Classical Idioms
+            </h1>
+            <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
+              Search across 6,200+ Mandarin words and natural conversational sentences with situational register guidance and native pronunciation.
             </p>
           </div>
-          <div id="activeFilterSummaryChip" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-paper border border-hairline text-[11px] font-semibold text-inkMuted self-start sm:self-auto">
-            <span>Scope: All Registers · All Tiers</span>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button onclick="openLeftSidebar()" class="btn-editorial px-3.5 py-2.5 rounded-xl bg-paper border border-hairline hover:border-vermilion text-xs font-bold text-ink inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 stroke-vermilion" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              <span>All 6 Modules</span>
+            </button>
+            <button onclick="openRightSettings()" class="btn-editorial px-3.5 py-2.5 rounded-xl bg-jade text-card text-xs font-bold inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Theme &amp; Font Size</span>
+            </button>
           </div>
         </div>
+      </div>
 
-        <!-- Primary Search Row + Drawer Toggle -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+      <!-- Compact Search + Collapsible Filter Drawer -->
+      <div class="bg-card border border-hairline rounded-2xl p-3.5 sm:p-4 shadow-editorial space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2">
           <div class="relative flex-1">
+            <svg class="w-4 h-4 stroke-inkMuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <input id="lexiconSearchInput" type="text" oninput="handleLexiconSearch()"
-              placeholder="Search Hanzi (在干嘛), Pinyin (zao dian shui), or English (tea, sleepy, although)..."
-              class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-paper border border-hairline text-xs sm:text-sm focus:outline-none focus:border-vermilion" />
-            <svg class="w-4 h-4 stroke-inkMuted absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              placeholder="Search Hanzi, Pinyin, or English meaning (e.g., 在干嘛, 熬夜, tea, weekend)..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-paper border border-hairline text-xs sm:text-sm text-ink placeholder:text-inkMuted focus:outline-none focus:border-vermilion" />
           </div>
 
-          <div class="flex items-center gap-2">
-            <button id="filterDrawerToggleBtn" onclick="toggleLexFilterDrawer()"
-              class="btn-editorial flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl bg-paper border border-hairline hover:border-vermilion text-xs font-semibold text-ink inline-flex items-center justify-center gap-2">
-              <svg class="w-4 h-4 stroke-vermilion" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-              <span>Filters &amp; Tools</span>
-              <svg id="filterDrawerChevron" class="w-3.5 h-3.5 stroke-inkMuted transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="toggleLexFilterDrawer()"
+              class="btn-editorial px-3.5 py-2.5 rounded-xl bg-paper border border-hairline hover:border-vermilion text-xs font-bold text-ink inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 stroke-vermilion" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              <span>Filters &amp; Cloud Sync</span>
+              <svg id="filterDrawerChevron" class="w-3.5 h-3.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
 
             <button id="masteredOnlyBtn" onclick="toggleMasteredFilter()"
-              class="btn-editorial px-3 py-2.5 rounded-xl bg-paper border border-hairline text-xs font-semibold text-ink inline-flex items-center gap-1.5"
-              title="Show bookmarked entries">
-              <svg class="w-3.5 h-3.5 stroke-ochre" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <span id="masteredSummaryBadge">0</span>
+              class="btn-editorial px-3 py-2.5 rounded-xl bg-paper border border-hairline hover:border-ochre text-xs font-bold text-ink">
+              Bookmarked
             </button>
           </div>
         </div>
 
-        <!-- Collapsible Filter, Cloud Sync & Bulk Importer Drawer -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-inkMuted">
+          <div id="activeFilterSummaryChip" class="font-semibold text-ink">Scope: All Registers · All Tiers</div>
+          <div id="filteredCountLabel" class="font-mono">Showing 0 matching entries</div>
+        </div>
+
+        <!-- Collapsible Filter & Import Panel -->
         <div id="lexFilterDrawer" class="hidden pt-3 border-t border-hairline space-y-3.5">
           <div class="space-y-1.5">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-inkMuted">Register &amp; Social Tone</div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-inkMuted">Register &amp; Social Tone</div>
             <div id="registerFilterBar" class="flex flex-wrap gap-1.5"></div>
           </div>
 
           <div class="space-y-1.5">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-inkMuted">Proficiency Tier</div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-inkMuted">HSK Proficiency Tier</div>
             <div id="hskFilterBar" class="flex flex-wrap gap-1.5"></div>
           </div>
 
           <div class="space-y-1.5">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-inkMuted">Topic &amp; Usage Domain</div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-inkMuted">Topic &amp; Situation</div>
             <div id="topicFilterBar" class="flex flex-wrap gap-1.5"></div>
           </div>
 
-          <!-- Cloud Sync, Bulk Importer & Reset Controls -->
-          <div class="pt-3 border-t border-hairline flex flex-wrap items-center justify-between gap-2">
+          <div class="pt-2 border-t border-hairline flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="loadFullCloudHSK()" id="cloudSyncBtn"
-                class="btn-editorial px-3 py-1.5 rounded-xl bg-jade text-card text-xs font-semibold inline-flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span id="cloudSyncBtnLabel">Sync Official HSK 1–6 Cloud (+5,000)</span>
+              <button onclick="loadFullCloudHSK()" class="btn-editorial px-3 py-1.5 rounded-xl bg-jade text-card text-xs font-semibold">
+                <span id="cloudSyncBtnLabel">+ Sync Official HSK 1–6 (+5,000 Words)</span>
               </button>
-              <button onclick="toggleImporterModal()"
-                class="btn-editorial px-3 py-1.5 rounded-xl bg-paper border border-hairline text-xs font-semibold text-ink hover:border-vermilion inline-flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5 stroke-vermilion" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
-                <span>Import Custom Text</span>
+              <button onclick="toggleImporterModal()" class="btn-editorial px-3 py-1.5 rounded-xl bg-paper border border-hairline text-xs font-semibold text-ink">
+                + Paste Custom Words
               </button>
+              <span id="cloudSyncNote" class="text-[11px] text-inkMuted">6,200+ built-in vault ready</span>
             </div>
-            <button onclick="resetLexiconFilters()" class="btn-editorial px-3 py-1.5 rounded-xl bg-parchment text-xs font-semibold text-inkMuted hover:text-ink">
+
+            <button onclick="resetLexiconFilters()" class="btn-editorial px-3 py-1.5 rounded-xl bg-vermilion/10 text-vermilion text-xs font-bold">
               Reset All Filters
             </button>
           </div>
 
-          <!-- Custom Importer Sub-Panel -->
-          <div id="importerDrawer" class="hidden bg-paper border border-hairline rounded-xl p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-ink">Import Custom Chinese Messages or Wordlists</span>
-              <button onclick="toggleImporterModal()" class="text-xs text-inkMuted hover:text-vermilion font-semibold">Close</button>
-            </div>
-            <p class="text-[11px] text-inkMuted">
-              Format lines as <code class="bg-parchment px-1.5 py-0.5 rounded">汉字 | pinyin | English meaning</code> or paste raw Chinese sentences directly.
-            </p>
-            <textarea id="customImportInput" rows="3"
-              class="w-full rounded-xl bg-card border border-hairline p-2.5 text-xs sm:text-sm font-zh focus:outline-none focus:border-vermilion"
-              placeholder="早点睡别熬夜 | zǎodiǎn shuì bié áoyè | Sleep early and don't stay up late"></textarea>
-            <div class="flex flex-wrap items-center gap-2">
-              <button onclick="importCustomText()" class="btn-editorial bg-vermilion text-card px-3.5 py-1.5 rounded-xl text-xs font-semibold">
-                Add to Lexicon
-              </button>
-              <span id="importFeedback" class="text-xs font-semibold text-jade"></span>
+          <!-- Custom Importer Box -->
+          <div id="importerDrawer" class="hidden bg-paper border border-hairline rounded-xl p-3 space-y-2">
+            <p class="text-xs font-semibold text-ink">Paste lines formatted as <code class="text-vermilion">Hanzi | Pinyin | English</code> (one per line):</p>
+            <textarea id="customImportInput" rows="3" placeholder="想你了 | Xiǎng nǐ le | I miss you&#10;改天约饭 | Gǎitiān yuē fàn | Let's grab food another day"
+              class="w-full p-2.5 rounded-xl bg-card border border-hairline text-xs text-ink focus:outline-none focus:border-vermilion"></textarea>
+            <div class="flex items-center justify-between gap-2">
+              <span id="importFeedback" class="text-xs text-jade font-semibold"></span>
+              <button onclick="importCustomText()" class="btn-editorial px-3.5 py-1.5 rounded-xl bg-vermilion text-card text-xs font-bold">Add to Lexicon</button>
             </div>
           </div>
-        </div>
-
-        <!-- Result Count Bar -->
-        <div class="pt-2 border-t border-hairline/70 flex items-center justify-between text-[11px] text-inkMuted">
-          <span id="filteredCountLabel" class="font-medium">Showing 0 entries</span>
-          <span id="cloudSyncNote">Built-in 6,200+ lexicon active</span>
         </div>
       </div>
 
       <!-- Cards Grid -->
-      <div id="lexiconCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      <div id="lexiconCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4"></div>
 
       <!-- Pagination -->
-      <div id="lexiconPagination" class="flex flex-wrap items-center justify-center gap-2 pt-2"></div>
+      <div id="lexiconPagination" class="flex items-center justify-center gap-2 pt-2"></div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 2: COMPLETE SENTENCE LAB (32 RULES + 6,200+ DRILL ENGINE)       -->
+    <!-- TAB 2: SENTENCE CONSTRUCTION LAB (32 RULES + YES/NO WITH PINYIN)    -->
     <!-- =================================================================== -->
     <section id="view-grammar" class="hidden space-y-6">
+      <!-- Intro Header -->
       <div class="bg-card border border-hairline rounded-2xl p-4 sm:p-6 shadow-editorial space-y-2">
-        <span class="text-[11px] font-bold uppercase tracking-widest text-jade">造句语法手册 · Syntax &amp; Word-Connection Manual</span>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-jade">造句语法手册 · Complete Syntax &amp; Word-Connection Manual</span>
         <h2 class="font-display font-bold text-xl sm:text-2xl text-ink">
-          Connecting Words &amp; Building Sentences (Beginner to Advanced)
+          How to Connect Mandarin Words &amp; Reply Naturally (Beginner to Advanced)
         </h2>
         <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
-          Mandarin meaning is driven by word order, connector pairs, particles, and complements. Master how to answer questions without a single "Yes/No" word, drill sentence construction across the entire <strong>6,200+ sentence corpus</strong>, and study all <strong>32 progressive grammar rules</strong>.
+          Master how pronouns (<span class="font-zh text-ink">我 / 你 / 他 / 她 / 咱们</span>), glue words (<span class="font-zh text-ink">的 / 地 / 得 / 是 / 很 / 在</span>), and clause connectors link together—plus how to answer questions naturally without a single "Yes/No" word.
         </p>
       </div>
 
-      <!-- HOW TO ANSWER QUESTIONS WITHOUT "YES" OR "NO" -->
-      <div class="bg-card border border-vermilion/35 rounded-2xl p-4 sm:p-6 shadow-editorial space-y-4">
-        <div>
-          <span class="px-2.5 py-0.5 rounded-full bg-vermilion/10 text-vermilion text-[11px] font-bold uppercase tracking-wider">Conversational Rule</span>
-          <h3 class="font-display font-bold text-lg sm:text-xl text-ink mt-1.5">
-            How to Answer Questions in Mandarin (No Single "Yes" or "No" Word)
-          </h3>
-          <p class="text-xs sm:text-sm text-inkMuted mt-1">
-            Echo the <strong>main verb or adjective</strong> from the question for affirmative replies, or negate it with <span class="font-zh font-bold text-vermilion">不</span> / <span class="font-zh font-bold text-vermilion">没</span>.
-          </p>
+      <!-- HOW TO ANSWER WITHOUT YES/NO MATRIX + SIMULATOR (WITH FULL PINYIN) -->
+      <div class="bg-card border border-hairline rounded-2xl p-4 sm:p-6 shadow-editorial space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-vermilion">自然回应规则 · No "Yes" or "No" in Mandarin</span>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-ink mt-0.5">How to Answer Questions Naturally (With Full Pinyin &amp; Audio)</h3>
+            <p class="text-xs text-inkMuted mt-0.5">Mandarin has no universal word for "Yes" or "No". Instead, echo the main verb or adjective from the question.</p>
+          </div>
         </div>
 
         <div id="yesNoMatrixGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
 
-        <!-- Interactive Reply Drill -->
-        <div class="bg-paper border border-hairline rounded-xl p-3.5 sm:p-4 space-y-3">
+        <!-- Interactive Chat Reply Simulator -->
+        <div class="bg-paper border border-hairline rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-jade">Quick Reply Drill · Select the Natural Response</span>
-            <button onclick="nextReplyDrill()" class="btn-editorial px-3 py-1 rounded-lg bg-card border border-hairline text-xs font-semibold text-ink hover:border-jade">
-              Next Prompt
+            <span class="text-xs font-bold uppercase tracking-wider text-jade">Live Friend Chat Reply Drill</span>
+            <button onclick="nextReplyDrill()" class="btn-editorial px-3 py-1.5 rounded-xl bg-card border border-hairline hover:border-jade text-xs font-bold text-ink">
+              Next Friend Prompt
             </button>
           </div>
-          <div id="replyDrillPrompt" class="bg-card border border-hairline rounded-xl p-3"></div>
-          <div id="replyDrillOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-          <p id="replyDrillFeedback" class="text-xs font-semibold"></p>
+          <div id="replyDrillPrompt" class="bg-card border border-hairline rounded-xl p-3.5"></div>
+          <div id="replyDrillOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          <div id="replyDrillFeedback" class="text-xs"></div>
         </div>
       </div>
 
-      <!-- INTERACTIVE CLAUSE CONNECTOR SANDBOX -->
-      <div class="bg-card border border-hairline rounded-2xl p-4 sm:p-6 shadow-editorial space-y-4">
+      <!-- CLAUSE CONNECTOR SANDBOX -->
+      <div class="bg-card border border-hairline rounded-2xl p-4 sm:p-6 shadow-editorial space-y-3">
         <div>
-          <span class="px-2.5 py-0.5 rounded-full bg-ochre/12 text-ochre text-[11px] font-bold uppercase tracking-wider">Clause Glue Studio</span>
-          <h3 class="font-display font-bold text-lg sm:text-xl text-ink mt-1.5">Interactive Sentence Connector Sandbox</h3>
-          <p class="text-xs text-inkMuted">Select a connector pair to inspect how two clauses join naturally in spoken Mandarin.</p>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-ochre">连词沙盒 · Clause Connector Sandbox</span>
+          <h3 class="font-display font-bold text-lg sm:text-xl text-ink mt-0.5">See Paired Connectors in Real Conversation</h3>
         </div>
         <div id="connectorSandboxButtons" class="flex flex-wrap gap-1.5"></div>
-        <div id="connectorSandboxOutput" class="bg-paper border border-hairline rounded-xl p-4"></div>
+        <div id="connectorSandboxOutput" class="bg-paper border border-hairline rounded-xl p-3.5"></div>
       </div>
 
-      <!-- 6,200+ CORPUS INTERACTIVE WORD-ORDER TILE BUILDER -->
-      <div class="bg-card border border-jade/45 rounded-2xl p-4 sm:p-6 shadow-editorial space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <!-- INTERACTIVE 6,200+ CORPUS WORD-ORDER TILE BUILDER -->
+      <div class="bg-card border border-hairline rounded-2xl p-4 sm:p-6 shadow-editorial space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <span class="px-2.5 py-0.5 rounded-full bg-jade/12 text-jade text-[11px] font-bold uppercase tracking-wider">6,200+ Sentence Corpus Drills</span>
-            <h3 class="font-display font-bold text-lg sm:text-xl text-ink mt-1.5">Dynamic Sentence Construction Tile Builder</h3>
+            <div class="flex items-center gap-2">
+              <span id="scrambleLevelBadge" class="px-2.5 py-0.5 rounded-full bg-jade/15 text-jade text-[11px] font-bold">Corpus Drill #1</span>
+              <span id="scrambleChallengeCategory" class="text-xs font-semibold text-inkMuted">Casual · HSK 1</span>
+            </div>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-ink mt-1">Word-Order Sentence Builder (6,200+ Pool)</h3>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="scrambleScopeSelect" onchange="generateDynamicScramble()"
-              class="px-3 py-1.5 rounded-xl bg-paper border border-hairline text-xs font-semibold text-ink focus:outline-none focus:border-jade">
-              <option value="all">Pool: All 6,200+ Sentences</option>
-              <option value="Casual">Register: Casual Friend Chat</option>
-              <option value="Polite">Register: Polite &amp; Respectful</option>
-              <option value="Formal">Register: Formal &amp; Written</option>
-              <option value="Literary">Register: Literary &amp; Idioms</option>
-              <option value="hsk12">Level: HSK 1–2 Foundation</option>
-              <option value="hsk34">Level: HSK 3–4 Intermediate</option>
-              <option value="hsk56">Level: HSK 5–6+ Advanced</option>
-            </select>
-            <button onclick="generateDynamicScramble()" class="btn-editorial bg-jade text-card px-3.5 py-1.5 rounded-xl text-xs font-semibold">
-              Draw New Sentence
-            </button>
-          </div>
+          <select id="scrambleScopeSelect" onchange="generateDynamicScramble()"
+            class="px-3 py-2 rounded-xl bg-paper border border-hairline text-xs font-semibold text-ink">
+            <option value="all">Pool: All 6,200+ Sentences</option>
+            <option value="Casual">Casual Friend Chat</option>
+            <option value="Polite">Polite &amp; Respectful</option>
+            <option value="Formal">Formal &amp; Written</option>
+            <option value="Literary">Literary &amp; Idioms</option>
+            <option value="hsk12">HSK 1–2 Beginner</option>
+            <option value="hsk34">HSK 3–4 Intermediate</option>
+            <option value="hsk56">HSK 5–6 Advanced</option>
+          </select>
         </div>
 
         <div class="bg-paper border border-hairline rounded-xl p-3.5 space-y-1">
-          <div class="flex items-center justify-between gap-2">
-            <span id="scrambleChallengeCategory" class="text-[11px] font-bold text-vermilion uppercase tracking-wider"></span>
-            <span id="scrambleLevelBadge" class="text-[11px] font-mono text-inkMuted">Drill #1</span>
-          </div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-inkMuted">Translate &amp; Assemble in Mandarin Word Order:</div>
           <p id="scrambleEnglishPrompt" class="text-sm sm:text-base font-bold text-ink"></p>
-          <p id="scrambleHintText" class="text-xs text-inkMuted"></p>
+          <p id="scrambleHintText" class="pinyin-text text-xs text-vermilion font-medium"></p>
         </div>
 
-        <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-inkMuted mb-1.5">Assembled Sentence (Tap tile to return):</div>
-          <div id="scrambleAnswerZone" class="min-h-[52px] bg-paper border border-dashed border-hairline rounded-xl p-2 flex flex-wrap gap-2 items-center"></div>
-        </div>
+        <div id="scrambleAnswerZone" class="min-h-[54px] p-2.5 rounded-xl bg-paper border-2 border-dashed border-hairline flex flex-wrap items-center gap-2"></div>
+        <div id="scramblePoolZone" class="flex flex-wrap gap-2"></div>
 
-        <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-inkMuted mb-1.5">Word Segments (Tap in grammatical order):</div>
-          <div id="scramblePoolZone" class="flex flex-wrap gap-2"></div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-hairline">
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div id="scrambleFeedback"></div>
           <div class="flex items-center gap-2">
-            <button onclick="checkScrambleAnswer()" class="btn-editorial bg-vermilion text-card px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">
-              Verify Sentence
-            </button>
-            <button onclick="resetCurrentScramble()" class="btn-editorial bg-parchment px-3 py-2 rounded-xl text-xs font-semibold text-ink">
-              Reset Tiles
-            </button>
+            <button onclick="resetCurrentScramble()" class="btn-editorial px-3 py-2 rounded-xl bg-paper border border-hairline text-xs font-semibold text-ink">Clear</button>
+            <button onclick="checkScrambleAnswer()" class="btn-editorial px-4 py-2 rounded-xl bg-jade text-card text-xs font-bold">Check Order</button>
+            <button onclick="generateDynamicScramble()" class="btn-editorial px-3.5 py-2 rounded-xl bg-vermilion text-card text-xs font-bold">Next Sentence</button>
           </div>
-          <p id="scrambleFeedback" class="text-xs sm:text-sm font-semibold"></p>
         </div>
       </div>
 
-      <!-- 32 GRAMMAR RULES FILTER BAR -->
+      <!-- 32 COMPLETE GRAMMAR BLUEPRINTS FILTER & LIST -->
       <div class="bg-card border border-hairline rounded-2xl p-3.5 sm:p-4 shadow-editorial flex flex-wrap items-center justify-between gap-2">
         <div class="text-xs font-bold uppercase tracking-wider text-inkMuted">32 Complete Grammar Rules:</div>
         <div id="grammarCategoryFilterBar" class="flex flex-wrap gap-1.5"></div>
       </div>
 
-      <!-- 32 PROGRESSIVE GRAMMAR BLUEPRINTS -->
       <div id="grammarBlueprintsList" class="space-y-4"></div>
     </section>
 
@@ -552,12 +762,11 @@
           </div>
         </div>
 
-        <!-- Active Vault Entry Context Strip -->
         <div class="bg-paper border border-hairline rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-1.5">
               <span id="strokeEntryBadge" class="px-2 py-0.5 rounded-full bg-jade/12 text-jade text-[10px] font-bold">Core Entry</span>
-              <span id="strokeEntryPinyin" class="text-xs font-semibold text-vermilion">chá</span>
+              <span id="strokeEntryPinyin" class="pinyin-text text-xs font-semibold text-vermilion">chá</span>
             </div>
             <p id="strokeEntryPhrase" class="font-zh text-sm sm:text-base font-bold text-ink">茶 · Tea</p>
             <div id="strokeCharChips" class="flex flex-wrap items-center gap-1.5 pt-1"></div>
@@ -575,13 +784,11 @@
           </div>
         </div>
 
-        <!-- Mi-Zi-Ge Canvas Area -->
         <div class="flex flex-col items-center gap-4">
           <div id="canvasWrapper" class="relative w-full max-w-[340px] aspect-square bg-[#FFFDF9] border-2 border-vermilion/80 rounded-2xl shadow-editorial overflow-hidden touch-none">
             <canvas id="strokeCanvas" class="w-full h-full block cursor-crosshair"></canvas>
           </div>
 
-          <!-- Ink Swatches & Controls -->
           <div class="flex flex-wrap items-center justify-center gap-2">
             <button onclick="setInkColor('#1E1B18')" class="btn-editorial px-3 py-1.5 rounded-xl bg-[#1E1B18] text-card text-xs font-semibold">Sumi Black</button>
             <button onclick="setInkColor('#A63A2A')" class="btn-editorial px-3 py-1.5 rounded-xl bg-vermilion text-card text-xs font-semibold">Vermilion</button>
@@ -680,15 +887,20 @@
   <!-- ===================================================================== -->
   <script>
     // ---------------------------------------------------------------------
-    // 1. PERSISTENT STATE & SPEECH ENGINE
+    // 1. PERSISTENT STATE, DISPLAY SETTINGS, DRAWERS & SPEECH ENGINE
     // ---------------------------------------------------------------------
-    const STORAGE_KEY = 'xiazui_mandarin_notes_editorial_v2';
+    const STORAGE_KEY = 'xiazui_mandarin_notes_editorial_v4';
     let state = {
       xp: 0,
       streak: 1,
       lastStudyDate: new Date().toDateString(),
       masteredIds: [],
-      speechRate: 1.0
+      speechRate: 1.0,
+      theme: 'parchment',
+      fontScale: 1,
+      fontStyle: 'serif',
+      hanziBold: false,
+      showPinyin: true
     };
 
     try {
@@ -726,6 +938,112 @@
       toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
     }
 
+    function openLeftSidebar() {
+      document.getElementById('leftSidebarOverlay').classList.remove('hidden');
+      document.getElementById('leftSidebarDrawer').classList.remove('-translate-x-full');
+    }
+
+    function closeLeftSidebar() {
+      document.getElementById('leftSidebarOverlay').classList.add('hidden');
+      document.getElementById('leftSidebarDrawer').classList.add('-translate-x-full');
+    }
+
+    function openRightSettings() {
+      document.getElementById('rightSettingsOverlay').classList.remove('hidden');
+      document.getElementById('rightSettingsDrawer').classList.remove('translate-x-full');
+    }
+
+    function closeRightSettings() {
+      document.getElementById('rightSettingsOverlay').classList.add('hidden');
+      document.getElementById('rightSettingsDrawer').classList.add('translate-x-full');
+    }
+
+    function applyDisplayPreferences() {
+      const root = document.documentElement;
+      root.setAttribute('data-theme', state.theme || 'parchment');
+      root.style.setProperty('--font-scale', String(state.fontScale || 1));
+      root.setAttribute('data-font-style', state.fontStyle || 'serif');
+      root.setAttribute('data-hanzi-bold', state.hanziBold ? 'true' : 'false');
+      document.body.classList.toggle('hide-pinyin', state.showPinyin === false);
+
+      ['parchment', 'daylight', 'night'].forEach(t => {
+        const btn = document.getElementById(`themeBtn-${t}`);
+        if (!btn) return;
+        const active = (state.theme || 'parchment') === t;
+        btn.className = `theme-opt-btn btn-editorial p-3 rounded-xl border text-left flex items-center justify-between ${
+          active ? 'bg-vermilion/12 border-vermilion text-ink' : 'bg-paper border-hairline text-ink hover:border-vermilion/50'
+        }`;
+        const badge = btn.querySelector('.theme-active-dot');
+        if (badge) badge.classList.toggle('hidden', !active);
+      });
+
+      const scaleMap = { '0.92': '92% (S)', '1': '100% (M)', '1.14': '114% (L)', '1.28': '128% (XL)' };
+      const scaleLbl = document.getElementById('fontScaleLabel');
+      if (scaleLbl) scaleLbl.textContent = scaleMap[String(state.fontScale)] || '100% (M)';
+
+      document.querySelectorAll('.scale-opt-btn').forEach(btn => {
+        const active = Number(btn.getAttribute('data-scale')) === Number(state.fontScale);
+        btn.className = `scale-opt-btn btn-editorial py-2.5 rounded-xl border text-xs font-bold ${
+          active ? 'bg-jade text-card border-jadeDark' : 'bg-paper border-hairline text-ink hover:bg-parchment'
+        }`;
+      });
+
+      ['serif', 'sans'].forEach(fs => {
+        const btn = document.getElementById(`fontStyleBtn-${fs}`);
+        if (!btn) return;
+        const active = (state.fontStyle || 'serif') === fs;
+        btn.className = `btn-editorial p-2.5 rounded-xl border text-xs font-bold text-center ${
+          active ? 'bg-vermilion text-card border-vermilionDark' : 'bg-paper border-hairline text-ink hover:bg-parchment'
+        }`;
+      });
+
+      const boldBadge = document.getElementById('hanziBoldState');
+      if (boldBadge) {
+        boldBadge.textContent = state.hanziBold ? 'ON' : 'OFF';
+        boldBadge.className = `px-2 py-0.5 rounded-full text-[10px] font-bold ${state.hanziBold ? 'bg-jade text-card' : 'bg-parchment text-inkMuted'}`;
+      }
+
+      const pyBadge = document.getElementById('pinyinStateLabel');
+      if (pyBadge) {
+        pyBadge.textContent = state.showPinyin !== false ? 'ON' : 'HIDDEN';
+        pyBadge.className = `px-2 py-0.5 rounded-full text-[10px] font-bold ${state.showPinyin !== false ? 'bg-jade text-card' : 'bg-parchment text-inkMuted'}`;
+      }
+    }
+
+    function setDisplayTheme(theme) {
+      state.theme = theme;
+      saveState();
+      applyDisplayPreferences();
+      const strokesEl = document.getElementById('view-strokes');
+      if (strokesEl && !strokesEl.classList.contains('hidden')) {
+        drawGridAndGuide();
+      }
+    }
+
+    function setFontScale(scale) {
+      state.fontScale = scale;
+      saveState();
+      applyDisplayPreferences();
+    }
+
+    function setFontStyle(style) {
+      state.fontStyle = style;
+      saveState();
+      applyDisplayPreferences();
+    }
+
+    function toggleHanziBold() {
+      state.hanziBold = !state.hanziBold;
+      saveState();
+      applyDisplayPreferences();
+    }
+
+    function togglePinyinVisibility() {
+      state.showPinyin = state.showPinyin === false ? true : false;
+      saveState();
+      applyDisplayPreferences();
+    }
+
     function toggleSpeechSpeed() {
       state.speechRate = state.speechRate === 1.0 ? 0.65 : 1.0;
       document.getElementById('speedLabel').textContent = state.speechRate === 1.0 ? '1.0x' : '0.65x';
@@ -754,15 +1072,11 @@
     }
 
     // ---------------------------------------------------------------------
-    // 2. COLLAPSIBLE STUDY & TEA TIMER
+    // 2. STUDY & TEA POMODORO TIMER
     // ---------------------------------------------------------------------
     let timerIsFocus = true;
     let timerSeconds = 25 * 60;
     let timerInterval = null;
-
-    function toggleTimerDrawer() {
-      document.getElementById('timerDrawer').classList.toggle('hidden');
-    }
 
     function playChime() {
       try {
@@ -825,7 +1139,7 @@
     }
 
     // ---------------------------------------------------------------------
-    // 3. CURATED CORE LEXICON + 6,200+ COMBINATORIAL CORPUS (PRESERVED)
+    // 3. CURATED CORE LEXICON + 6,200+ COMBINATORIAL CORPUS
     // ---------------------------------------------------------------------
     const CORE_LEXICON = [
       {
@@ -840,7 +1154,7 @@
         id: 'core_2', hsk: 1, register: 'Casual', topic: 'Friend Chat',
         hanzi: '吃饭了吗？', pinyin: 'Chīfàn le ma?', meaning: 'Have you eaten yet? (Classic caring greeting)',
         situation: 'Used around meal times to show warmth and care—just like asking "How are you?" in English.',
-        nuance: 'Answer with 吃了 (Ate already) or 还没呢 (Not yet).',
+        nuance: 'Answer with 吃了 (Chī le — Ate already) or 还没呢 (Hái méi ne — Not yet).',
         casualEx: { zh: '都快一点了，你吃饭了吗？', py: 'Dōu kuài yī diǎn le, nǐ chīfàn le ma?', en: 'It’s almost 1 PM—have you eaten yet?' },
         formalEx: { zh: '中午好，您用过午餐了吗？', py: 'Zhōngwǔ hǎo, nín yòngguò wǔcān le ma?', en: 'Good afternoon, have you had lunch yet?' }
       },
@@ -848,7 +1162,7 @@
         id: 'core_3', hsk: 2, register: 'Casual', topic: 'Care & Feelings',
         hanzi: '辛苦了！', pinyin: 'Xīnkǔ le!', meaning: 'You’ve worked hard! / Thanks for your effort!',
         situation: 'Said to a friend after classes, work, or running errands to acknowledge their hard work.',
-        nuance: 'Often replied to with 不辛苦 (Not at all) or 没事儿 (No big deal).',
+        nuance: 'Often replied to with 不辛苦 (Bù xīnkǔ — Not at all) or 没事儿 (Méishìr — No big deal).',
         casualEx: { zh: '忙了一整天了吧，辛苦啦！快歇会儿！', py: 'Máng le yī zhěng tiān le ba, xīnkǔ la! Kuài xiē huìr!', en: 'You’ve been busy all day, right? You worked hard—rest a bit!' },
         formalEx: { zh: '感谢各位同事这段时间的辛勤付出，大家辛苦了。', py: 'Gǎnxiè gèwèi tóngshì zhè duàn shíjiān de xīnqín fùchū, dàjiā xīnkǔ le.', en: 'Thank you to all colleagues for your dedicated efforts during this period.' }
       },
@@ -872,7 +1186,7 @@
         id: 'core_6', hsk: 3, register: 'Casual', topic: 'Reactions & Slang',
         hanzi: '笑死我了', pinyin: 'Xiàosǐ wǒ le', meaning: 'I’m dying of laughter / LMAO',
         situation: 'Texting reaction to memes, funny stories, or playful teasing.',
-        nuance: 'Often shortened to 笑死 in WeChat texts.',
+        nuance: 'Often shortened to 笑死 (xiàosǐ) in WeChat texts.',
         casualEx: { zh: '哈哈哈你太逗了，简直笑死我了！', py: 'Hāhāhā nǐ tài dòu le, jiǎnzhí xiàosǐ wǒ le!', en: 'Hahaha you’re hilarious, I’m literally dying of laughter!' },
         formalEx: { zh: '这个幽默的故事让在场的每一个人都忍俊不禁。', py: 'Zhège yōumò de gùshi ràng zàichǎng de měi yī gè rén dōu rěnjùnbùjīn.', en: 'This humorous story made everyone present unable to hold back a laugh.' }
       },
@@ -888,7 +1202,7 @@
         id: 'core_8', hsk: 2, register: 'Casual', topic: 'Friend Chat',
         hanzi: '算了', pinyin: 'Suàn le', meaning: 'Forget it / Never mind / Let it go',
         situation: 'Used to drop a topic, forgive a minor hassle, or decide not to bother.',
-        nuance: 'Say 算了吧 with a gentle tone so it sounds relaxed rather than annoyed.',
+        nuance: 'Say 算了吧 (suàn le ba) with a gentle tone so it sounds relaxed rather than annoyed.',
         casualEx: { zh: '外面下雨了，算了，咱们改天再去吧！', py: 'Wàimiàn xiàyǔ le, suàn le, zánmen gǎitiān zài qù ba!', en: 'It started raining outside—never mind, let’s go another day!' },
         formalEx: { zh: '既然条件尚不成熟，此事便暂且作罢。', py: 'Jìrán tiáojiàn shàng bù chéngshú, cǐ shì biàn zànqiě zuòbà.', en: 'Since conditions are not yet ripe, let us set this matter aside for now.' }
       },
@@ -928,9 +1242,9 @@
         id: 'core_13', hsk: 5, register: 'Literary', topic: 'Idioms & Poetry',
         hanzi: '心有灵犀一点通', pinyin: 'Xīn yǒu língxī yī diǎn tōng', meaning: 'Hearts linked in tacit understanding',
         situation: 'Famous Tang dynasty line by Li Shangyin—used when two friends immediately get each other’s joke or thought.',
-        nuance: 'Often shortened to 心有灵犀 in playful texts.',
+        nuance: 'Often shortened to 心有灵犀 (xīnyǒulíngxī) in playful texts.',
         casualEx: { zh: '哈哈我也刚想说这句话，咱们真是心有灵犀！', py: 'Hāhā wǒ yě gāng xiǎng shuō zhè jù huà, zánmen zhēn shì xīnyǒulíngxī!', en: 'Haha I was just about to say that exact line—our minds are totally in sync!' },
-        formalEx: { zh: '身无彩凤双飞翼，心有灵犀一点通。', py: 'Shēn wú cǎifèng shuāngfēiyì, xīnyǒulíngxī yīdiǎn tōng.', en: 'Though lacking wings of the phoenix to fly side by side, our hearts connect at a single spark.' }
+        formalEx: { zh: '身无彩凤双飞翼，心有灵犀一点通。', py: 'Shēn wú cǎifèng shuāngfēiyì, xīnyǒulíngxī yī diǎn tōng.', en: 'Though lacking wings of the phoenix to fly side by side, our hearts connect at a single spark.' }
       },
       {
         id: 'core_14', hsk: 6, register: 'Literary', topic: 'Idioms & Poetry',
@@ -1329,7 +1643,7 @@
       const starSvg = filled => `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
 
       document.getElementById('lexiconCardsGrid').innerHTML = slice.length === 0
-        ? `<div class="col-span-full bg-card border border-hairline rounded-2xl p-8 text-center text-sm text-inkMuted">No entries match your active filters. Open <strong>Filters &amp; Tools</strong> and tap <strong>Reset All Filters</strong>.</div>`
+        ? `<div class="col-span-full bg-card border border-hairline rounded-2xl p-8 text-center text-sm text-inkMuted">No entries match your active filters. Open <strong>Filters &amp; Cloud Sync</strong> and tap <strong>Reset All Filters</strong>.</div>`
         : slice.map(item => {
           const isMastered = state.masteredIds.includes(item.id);
           const safeHz = item.hanzi.replace(/'/g, "\\'");
@@ -1358,15 +1672,15 @@
                 <div class="flex items-start justify-between gap-3">
                   <div>
                     <h3 class="font-zh text-lg sm:text-xl font-bold text-ink leading-snug">${item.hanzi}</h3>
-                    <p class="text-xs sm:text-sm font-semibold text-vermilion mt-0.5">${item.pinyin}</p>
+                    <p class="pinyin-text text-xs sm:text-sm font-semibold text-vermilion mt-0.5">${item.pinyin}</p>
                     <p class="text-xs sm:text-sm font-medium text-ink mt-1">${item.meaning}</p>
                   </div>
-                  <button onclick="speakChinese('${safeHz}', 'Listen')" class="btn-editorial shrink-0 w-9 h-9 rounded-full bg-vermilion text-card flex items-center justify-center" title="Play audio">
+                  <button onclick="speakChinese('${safeHz}', 'Listen')" class="btn-editorial shrink-0 w-11 h-11 rounded-full bg-vermilion text-card flex items-center justify-center" title="Play audio">
                     ${playSvg}
                   </button>
                 </div>
 
-                <div class="bg-paper border border-hairline rounded-xl p-2.5 text-[11px] space-y-1">
+                <div class="bg-paper border border-hairline rounded-xl p-2.5 text-xs space-y-1">
                   <div><strong class="text-jade">Context:</strong> <span class="text-inkMuted">${item.situation}</span></div>
                   <div><strong class="text-ochre">Nuance:</strong> <span class="text-inkMuted">${item.nuance}</span></div>
                 </div>
@@ -1377,19 +1691,19 @@
                   <div>
                     <span class="text-[10px] font-bold uppercase tracking-wider text-vermilion">Spoken / Friend Chat</span>
                     <p class="font-zh font-semibold text-ink mt-0.5">${item.casualEx.zh}</p>
-                    <p class="text-[11px] text-vermilion">${item.casualEx.py}</p>
+                    <p class="pinyin-text text-[11px] text-vermilion">${item.casualEx.py}</p>
                     <p class="text-[11px] text-inkMuted italic">${item.casualEx.en}</p>
                   </div>
-                  <button onclick="speakChinese('${safeCas}', 'Spoken')" class="btn-editorial shrink-0 w-7 h-7 rounded-full bg-card border border-hairline text-vermilion flex items-center justify-center">${playSvg}</button>
+                  <button onclick="speakChinese('${safeCas}', 'Spoken')" class="btn-editorial shrink-0 w-9 h-9 rounded-full bg-card border border-hairline text-vermilion flex items-center justify-center">${playSvg}</button>
                 </div>
                 <div class="bg-paper/80 rounded-xl p-2.5 flex items-start justify-between gap-2">
                   <div>
                     <span class="text-[10px] font-bold uppercase tracking-wider text-jade">Standard / Written</span>
                     <p class="font-zh font-semibold text-ink mt-0.5">${item.formalEx.zh}</p>
-                    <p class="text-[11px] text-jade">${item.formalEx.py}</p>
+                    <p class="pinyin-text text-[11px] text-jade">${item.formalEx.py}</p>
                     <p class="text-[11px] text-inkMuted italic">${item.formalEx.en}</p>
                   </div>
-                  <button onclick="speakChinese('${safeFor}', 'Standard')" class="btn-editorial shrink-0 w-7 h-7 rounded-full bg-card border border-hairline text-jade flex items-center justify-center">${playSvg}</button>
+                  <button onclick="speakChinese('${safeFor}', 'Standard')" class="btn-editorial shrink-0 w-9 h-9 rounded-full bg-card border border-hairline text-jade flex items-center justify-center">${playSvg}</button>
                 </div>
               </div>
             </article>
@@ -1410,50 +1724,86 @@
     }
 
     // ---------------------------------------------------------------------
-    // 4. SENTENCE LAB: NO YES/NO + SANDBOX + 6,200+ TILE DRILLS + 32 RULES
+    // 4. HOW TO ANSWER WITHOUT YES/NO (COMPLETE WITH PINYIN & AUDIO)
     // ---------------------------------------------------------------------
     const YES_NO_MATRIX = [
       {
-        type: '1. Action Verb Questions (吃了吗 / 去了吗)',
-        question: '你吃饭了吗？ (Did you eat?)',
-        yes: '吃了！ (Ate already!)',
-        no: '还没呢。 (Not yet.)',
-        tip: 'Echo the verb + 了 for affirmative; use 还没 or 没 + Verb for negative.'
+        type: '1. Identity & Fact Questions (是…吗？)',
+        qZh: '你是大学生吗？',
+        qPy: 'Nǐ shì dàxuéshēng ma?',
+        qEn: 'Are you a university student?',
+        yesZh: '是 / 是的 / 对呀',
+        yesPy: 'Shì / Shì de / Duì ya',
+        yesEn: 'Yes / That’s right',
+        noZh: '不是 / 不对',
+        noPy: 'Bú shì / Bú duì',
+        noEn: 'No / Not right',
+        tip: 'Only use 是 (shì) or 对 (duì) when confirming a noun or factual statement—never for adjectives!'
       },
       {
-        type: '2. Identity / Noun Questions (是……吗)',
-        question: '你是大学生吗？ (Are you a college student?)',
-        yes: '是 / 对呀！ (Yes / Yeah!)',
-        no: '不是。 (No, I’m not.)',
-        tip: 'Echo 是 or 对 to confirm; negate with 不是.'
+        type: '2. Adjective & Feeling Questions (累吗 / 忙不忙)',
+        qZh: '你今天累不累呀？',
+        qPy: 'Nǐ jīntiān lèi bu lèi ya?',
+        qEn: 'Are you tired today?',
+        yesZh: '累呀 / 有点累 / 累死了',
+        yesPy: 'Lèi ya / Yǒudiǎn lèi / Lèisǐ le',
+        yesEn: 'Tired / A bit tired / Exhausted',
+        noZh: '不累 / 不太累 / 还好',
+        noPy: 'Bú lèi / Bú tài lèi / Hái hǎo',
+        noEn: 'Not tired / Not too tired / Doing okay',
+        tip: 'Echo the exact adjective (累 lèi) instead of saying 是. Add 呀 (ya) to sound warm.'
       },
       {
-        type: '3. Adjective Questions (累不累 / 忙吗)',
-        question: '你今天累不累呀？ (Are you tired today?)',
-        yes: '有点累 / 累死了！ (A bit tired / Exhausted!)',
-        no: '不累，还好！ (Not tired, doing fine!)',
-        tip: 'Drop 吗 / 不 and answer directly with degree + adjective.'
+        type: '3. Possession & Availability (有…吗 / 有空没)',
+        qZh: '你今晚有空吗？',
+        qPy: 'Nǐ jīnwǎn yǒu kòng ma?',
+        qEn: 'Do you have free time tonight?',
+        yesZh: '有 / 有空呀 / 有的',
+        yesPy: 'Yǒu / Yǒu kòng ya / Yǒu de',
+        yesEn: 'Yes, I do / I’m free',
+        noZh: '没有 / 没空 / 暂时没有',
+        noPy: 'Méiyǒu / Méi kòng / Zànshí méiyǒu',
+        noEn: 'No / Not free / Not at the moment',
+        tip: 'Always negate 有 (yǒu) with 没有 (méiyǒu) or 没 (méi)—never say 不有!'
       },
       {
-        type: '4. Possession / Availability (有……吗 / 有空没)',
-        question: '今晚你有空吗？ (Are you free tonight?)',
-        yes: '有空呀！ (I’m free!)',
-        no: '没空，今晚要忙。 (Not free, busy tonight.)',
-        tip: 'Always negate 有 with 没 (méi), never 不.'
+        type: '4. Completed Past Actions (…了吗？)',
+        qZh: '你吃饭了吗？',
+        qPy: 'Nǐ chīfàn le ma?',
+        qEn: 'Have you eaten yet?',
+        yesZh: '吃了 / 吃过了 / 刚吃完',
+        yesPy: 'Chī le / Chī guo le / Gāng chīwán',
+        yesEn: 'Ate already / Just finished eating',
+        noZh: '还没呢 / 没吃',
+        noPy: 'Hái méi ne / Méi chī',
+        noEn: 'Not yet / Haven’t eaten',
+        tip: 'Drop 了 in the negative and say 还没呢 (hái méi ne — not yet).'
       },
       {
-        type: '5. Learned Skill Questions (会……吗)',
-        question: '你会说中文吗？ (Can you speak Chinese?)',
-        yes: '会一点儿！ (A little bit!)',
-        no: '还不会，正在学呢。 (Not yet, currently learning.)',
-        tip: 'Echo 会 (can/know how) or 不会 (cannot).'
+        type: '5. Past Life Experience (…过吗？)',
+        qZh: '你去过中国吗？',
+        qPy: 'Nǐ qù guo Zhōngguó ma?',
+        qEn: 'Have you ever been to China?',
+        yesZh: '去过 / 去过一次',
+        yesPy: 'Qù guo / Qù guo yī cì',
+        yesEn: 'Have been / Went once',
+        noZh: '没去过 / 还没去过',
+        noPy: 'Méi qù guo / Hái méi qù guo',
+        noEn: 'Haven’t been / Haven’t been yet',
+        tip: 'Keep the experience particle 过 (guo) in both affirmative (去过) and negative (没去过).'
       },
       {
-        type: '6. Suggestions & Invitations (好吗 / 行不行 / 要不要)',
-        question: '咱们一会儿语音聊天好吧？ (Shall we voice chat in a bit?)',
-        yes: '好呀 / 行 / 可以！ (Sure / Sounds good!)',
-        no: '算了吧 / 改天吧。 (Let’s skip / Another day.)',
-        tip: 'Use 好呀, 行, or 可以 to agree warmly with friends.'
+        type: '6. Suggestions & Invitations (…好吗 / …吧)',
+        qZh: '咱们一起喝茶吧，好吗？',
+        qPy: 'Zánmen yīqǐ hē chá ba, hǎo ma?',
+        qEn: 'Let’s drink tea together, okay?',
+        yesZh: '好呀 / 行 / 没问题 / 可以呀',
+        yesPy: 'Hǎo ya / Xíng / Méi wèntí / Kěyǐ ya',
+        yesEn: 'Sure / Sounds good / No problem',
+        noZh: '算了吧 / 改天吧 / 不太方便',
+        noPy: 'Suàn le ba / Gǎitiān ba / Bú tài fāngbiàn',
+        noEn: 'Let’s pass / Another day / Not super convenient',
+        tip: '好呀 (hǎo ya) and 没问题 (méi wèntí) are the most natural ways to agree with a friend.'
       }
     ];
 
@@ -1463,8 +1813,8 @@
         friendPy: 'Hāi! Nǐ jīntiān máng bu máng ya?',
         friendEn: 'Hey! Are you busy today?',
         options: [
-          { zh: '不太忙呀，刚复习完！', py: 'Bú tài máng ya, gāng fùxí wán!', correct: true, note: 'Natural. Echoes 忙 directly with 不太忙呀.' },
-          { zh: '是的，我不忙。', py: 'Shì de, wǒ bù máng.', correct: false, note: 'Avoid textbook 是的 for adjective questions—echo 不忙 instead.' }
+          { zh: '不太忙呀，刚复习完！', py: 'Bú tài máng ya, gāng fùxí wán!', en: 'Not too busy, just finished reviewing!', correct: true, note: 'Natural. Echoes 忙 (máng) directly with 不太忙呀 (bú tài máng ya).' },
+          { zh: '是的，我不忙。', py: 'Shì de, wǒ bù máng.', en: 'Yes, I am not busy.', correct: false, note: 'Avoid textbook 是的 (shì de) for adjective questions—echo 不忙 (bù máng) instead.' }
         ]
       },
       {
@@ -1472,8 +1822,8 @@
         friendPy: 'Nǐ hē guo zhèngzōng de wūlóngchá ma?',
         friendEn: 'Have you ever drunk authentic oolong tea?',
         options: [
-          { zh: '喝过呀，特别香！', py: 'Hē guo ya, tèbié xiāng!', correct: true, note: 'Spot on. Echoes 喝过 directly.' },
-          { zh: '对，我喝。', py: 'Duì, wǒ hē.', correct: false, note: 'Echo the experience marker 过 (喝过 / 没喝过).' }
+          { zh: '喝过呀，特别香！', py: 'Hē guo ya, tèbié xiāng!', en: 'I have! It’s super fragrant!', correct: true, note: 'Spot on. Echoes 喝过 (hē guo) directly.' },
+          { zh: '对，我喝。', py: 'Duì, wǒ hē.', en: 'Right, I drink.', correct: false, note: 'Echo the experience marker 过: say 喝过 (hē guo) or 没喝过 (méi hē guo).' }
         ]
       },
       {
@@ -1481,29 +1831,59 @@
         friendPy: 'Jīnwǎn yǒu kòng yīqǐ dǎ yóuxì méi?',
         friendEn: 'Got free time tonight to play a game together?',
         options: [
-          { zh: '有空！几点上线呀？', py: 'Yǒu kòng! Jǐ diǎn shàngxiàn ya?', correct: true, note: 'Natural response. Echoes 有空 immediately.' },
-          { zh: '我不有空。', py: 'Wǒ bù yǒu kòng.', correct: false, note: 'Never say 不有—always say 没空.' }
+          { zh: '有空！几点上线呀？', py: 'Yǒu kòng! Jǐ diǎn shàngxiàn ya?', en: 'I’m free! What time are you logging on?', correct: true, note: 'Natural response. Echoes 有空 (yǒu kòng) immediately.' },
+          { zh: '我不有空。', py: 'Wǒ bù yǒu kòng.', en: 'I not have free time.', correct: false, note: 'Never say 不有 (bù yǒu)—always say 没空 (méi kòng).' }
+        ]
+      },
+      {
+        friendZh: '咱们周末去老街逛逛吧，好吗？',
+        friendPy: 'Zánmen zhōumò qù lǎojiē guàngguang ba, hǎo ma?',
+        friendEn: 'Let’s stroll around Old Street this weekend, okay?',
+        options: [
+          { zh: '好呀！到时候见！', py: 'Hǎo ya! Dào shíhou jiàn!', en: 'Sure! See you then!', correct: true, note: 'Warm and natural agreement using 好呀 (hǎo ya).' },
+          { zh: '是，我去。', py: 'Shì, wǒ qù.', en: 'Yes, I go.', correct: false, note: 'For invitations, reply with 好呀 (hǎo ya) or 行 (xíng) instead of 是 (shì).' }
         ]
       }
     ];
     let replyDrillIdx = 0;
 
     function renderYesNoSection() {
+      const playMini = `<svg class="w-3 h-3 inline" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
       document.getElementById('yesNoMatrixGrid').innerHTML = YES_NO_MATRIX.map(m => `
-        <div class="bg-paper border border-hairline rounded-xl p-3 space-y-1.5">
+        <div class="bg-paper border border-hairline rounded-xl p-3.5 space-y-2">
           <div class="text-xs font-bold text-ink">${m.type}</div>
-          <div class="flex items-center justify-between gap-2 bg-card border border-hairline rounded-lg px-2.5 py-1.5">
-            <span class="font-zh text-xs sm:text-sm font-semibold text-ink">${m.question}</span>
-            <button onclick="speakChinese('${m.question.split(' (')[0]}', 'Question')" class="text-vermilion font-bold text-xs">Listen</button>
-          </div>
-          <div class="grid grid-cols-2 gap-1.5 text-xs">
-            <div class="bg-jade/10 border border-jade/25 rounded-lg p-2">
-              <span class="text-[10px] font-bold text-jade uppercase block">Affirmative</span>
-              <span class="font-zh font-bold text-ink">${m.yes}</span>
+          <div class="flex items-center justify-between gap-2 bg-card border border-hairline rounded-lg px-2.5 py-2">
+            <div>
+              <div class="font-zh text-xs sm:text-sm font-bold text-ink">${m.qZh}</div>
+              <div class="pinyin-text text-[11px] font-semibold text-vermilion">${m.qPy}</div>
+              <div class="text-[11px] text-inkMuted italic">${m.qEn}</div>
             </div>
-            <div class="bg-vermilion/10 border border-vermilion/25 rounded-lg p-2">
-              <span class="text-[10px] font-bold text-vermilion uppercase block">Negative</span>
-              <span class="font-zh font-bold text-ink">${m.no}</span>
+            <button onclick="speakChinese('${m.qZh.replace(/'/g, "\\'")}', 'Question')" class="btn-editorial px-2.5 py-1 rounded-lg bg-paper border border-hairline text-vermilion font-bold text-xs shrink-0">
+              ${playMini} Listen
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="bg-jade/10 border border-jade/25 rounded-lg p-2.5 flex items-start justify-between gap-1.5">
+              <div>
+                <span class="text-[10px] font-bold text-jade uppercase block">Affirmative</span>
+                <span class="font-zh font-bold text-ink block mt-0.5">${m.yesZh}</span>
+                <span class="pinyin-text text-[11px] font-semibold text-jade block">${m.yesPy}</span>
+                <span class="text-[10px] text-inkMuted italic block">${m.yesEn}</span>
+              </div>
+              <button onclick="speakChinese('${m.yesZh.split(' / ')[0]}', 'Affirmative')" class="px-2 py-1 rounded bg-card border border-jade/30 text-jade text-[11px] font-bold shrink-0" title="Listen">
+                ${playMini}
+              </button>
+            </div>
+            <div class="bg-vermilion/10 border border-vermilion/25 rounded-lg p-2.5 flex items-start justify-between gap-1.5">
+              <div>
+                <span class="text-[10px] font-bold text-vermilion uppercase block">Negative</span>
+                <span class="font-zh font-bold text-ink block mt-0.5">${m.noZh}</span>
+                <span class="pinyin-text text-[11px] font-semibold text-vermilion block">${m.noPy}</span>
+                <span class="text-[10px] text-inkMuted italic block">${m.noEn}</span>
+              </div>
+              <button onclick="speakChinese('${m.noZh.split(' / ')[0]}', 'Negative')" class="px-2 py-1 rounded bg-card border border-vermilion/30 text-vermilion text-[11px] font-bold shrink-0" title="Listen">
+                ${playMini}
+              </button>
             </div>
           </div>
           <p class="text-[11px] text-inkMuted">${m.tip}</p>
@@ -1518,18 +1898,19 @@
         <div class="flex items-center justify-between gap-2">
           <div>
             <span class="text-[10px] font-bold uppercase text-vermilion">Friend asks:</span>
-            <p class="font-zh text-base font-bold text-ink">${d.friendZh}</p>
-            <p class="text-xs text-vermilion">${d.friendPy}</p>
+            <p class="font-zh text-base font-bold text-ink mt-0.5">${d.friendZh}</p>
+            <p class="pinyin-text text-xs font-semibold text-vermilion">${d.friendPy}</p>
             <p class="text-xs text-inkMuted italic">${d.friendEn}</p>
           </div>
-          <button onclick="speakChinese('${d.friendZh}', 'Friend')" class="btn-editorial px-3 py-1.5 rounded-lg bg-vermilion text-card font-semibold text-xs">Listen</button>
+          <button onclick="speakChinese('${d.friendZh}', 'Friend')" class="btn-editorial px-3 py-1.5 rounded-lg bg-vermilion text-card font-semibold text-xs shrink-0">Listen</button>
         </div>
       `;
       document.getElementById('replyDrillFeedback').textContent = '';
       document.getElementById('replyDrillOptions').innerHTML = d.options.map((opt, i) => `
-        <button onclick="checkReplyDrill(${i})" class="btn-editorial text-left p-3 rounded-xl bg-card border border-hairline hover:border-jade">
+        <button onclick="checkReplyDrill(${i})" class="btn-editorial text-left p-3 rounded-xl bg-card border border-hairline hover:border-jade space-y-0.5">
           <p class="font-zh text-sm font-bold text-ink">${opt.zh}</p>
-          <p class="text-xs text-jade">${opt.py}</p>
+          <p class="pinyin-text text-xs font-semibold text-jade">${opt.py}</p>
+          <p class="text-[11px] text-inkMuted italic">${opt.en}</p>
         </button>
       `).join('');
     }
@@ -1573,7 +1954,7 @@
         <div class="flex items-start justify-between gap-3">
           <div class="space-y-1">
             <p class="font-zh text-base sm:text-lg font-bold text-ink">${item.zh}</p>
-            <p class="text-xs sm:text-sm font-semibold text-ochre">${item.py}</p>
+            <p class="pinyin-text text-xs sm:text-sm font-semibold text-ochre">${item.py}</p>
             <p class="text-xs text-inkMuted italic">${item.en}</p>
           </div>
           <button onclick="speakChinese('${item.zh}', 'Connector')" class="btn-editorial shrink-0 px-3 py-1.5 rounded-xl bg-ochre text-card text-xs font-semibold">Listen</button>
@@ -1675,7 +2056,9 @@
       }
     }
 
-    // 32 Complete Grammar Blueprints (All Preserved)
+    // ---------------------------------------------------------------------
+    // 5. 32 COMPLETE GRAMMAR BLUEPRINTS
+    // ---------------------------------------------------------------------
     let activeGrammarCategory = 'all';
     const GRAMMAR_BLUEPRINTS = [
       {
@@ -2075,7 +2458,7 @@
                     ${i === 0 ? 'Spoken Friend Chat' : 'Textbook / Standard'}
                   </span>
                   <p class="font-zh text-sm sm:text-base font-bold text-ink mt-0.5">${ex.zh}</p>
-                  <p class="text-xs ${i === 0 ? 'text-vermilion' : 'text-jade'} font-medium">${ex.py}</p>
+                  <p class="pinyin-text text-xs ${i === 0 ? 'text-vermilion' : 'text-jade'} font-medium">${ex.py}</p>
                   <p class="text-xs text-inkMuted italic mt-0.5">${ex.en}</p>
                 </div>
                 <button onclick="speakChinese('${ex.zh.replace(/'/g, "\\'")}', 'Example')" class="btn-editorial shrink-0 px-2.5 py-1 rounded-lg bg-card border border-hairline ${i === 0 ? 'text-vermilion' : 'text-jade'} font-semibold text-xs">Listen</button>
@@ -2087,7 +2470,7 @@
     }
 
     // ---------------------------------------------------------------------
-    // 5. FRIEND CHITCHAT DIALOGUE SCENARIOS (PRESERVED)
+    // 6. FRIEND CHITCHAT DIALOGUE SCENARIOS
     // ---------------------------------------------------------------------
     const CHAT_SCENARIOS = [
       {
@@ -2157,7 +2540,7 @@
                     <p class="font-zh text-sm sm:text-base font-bold text-ink">${l.zh}</p>
                     <button onclick="speakChinese('${l.zh.replace(/'/g, "\\'")}', '${l.speaker}')" class="btn-editorial shrink-0 px-2.5 py-1 rounded-lg bg-card border border-hairline text-vermilion font-semibold text-xs">Listen</button>
                   </div>
-                  <p class="text-xs font-semibold ${isYou ? 'text-jade' : 'text-vermilion'}">${l.py}</p>
+                  <p class="pinyin-text text-xs font-semibold ${isYou ? 'text-jade' : 'text-vermilion'}">${l.py}</p>
                   <p class="text-xs text-ink">${l.en}</p>
                   <p class="text-[11px] text-inkMuted pt-1 border-t border-hairline/70">Note: ${l.note}</p>
                 </div>
@@ -2179,7 +2562,7 @@
     }
 
     // ---------------------------------------------------------------------
-    // 6. TONES & MEASURE WORDS VIEW
+    // 7. TONES & MEASURE WORDS VIEW
     // ---------------------------------------------------------------------
     const TONES_DATA = [
       { num: '1st Tone', mark: 'mā (妈)', desc: 'High & Level (5→5)', meaning: 'Mother', path: 'M 10 20 L 90 20', color: '#A63A2A', sample: '妈妈，今天天气真好。' },
@@ -2219,7 +2602,7 @@
             <div class="font-zh text-base font-bold text-vermilion">${m.mw}</div>
             <div class="text-xs font-semibold text-ink">${m.use}</div>
             <div class="font-zh text-xs text-ink mt-1">${m.ex}</div>
-            <div class="text-[11px] text-jade">${m.py}</div>
+            <div class="pinyin-text text-[11px] text-jade">${m.py}</div>
           </div>
           <button onclick="speakChinese('${m.ex.split(' · ')[0]}', 'Classifier')" class="btn-editorial px-2.5 py-1 rounded-lg bg-card border border-hairline text-jade font-semibold text-xs">Listen</button>
         </div>
@@ -2227,7 +2610,7 @@
     }
 
     // ---------------------------------------------------------------------
-    // 7. CALLIGRAPHY STUDIO (WIRED TO ALL 6,200+ LEXICON ENTRIES)
+    // 8. CALLIGRAPHY STUDIO (WIRED TO ALL 6,200+ LEXICON ENTRIES)
     // ---------------------------------------------------------------------
     let practiceChar = '茶';
     let inkColor = '#1E1B18';
@@ -2390,7 +2773,7 @@
     }
 
     // ---------------------------------------------------------------------
-    // 8. 6,200+ SCALE PROFICIENCY EXAM ENGINE
+    // 9. 6,200+ SCALE PROFICIENCY EXAM ENGINE
     // ---------------------------------------------------------------------
     let quizCorrect = 0;
     let quizTotal = 0;
@@ -2440,7 +2823,7 @@
         promptHTML = `
           <div class="text-[11px] font-bold uppercase tracking-wider text-inkMuted">Translate this Mandarin phrase (${currentQuizItem.register} · HSK ${currentQuizItem.hsk}):</div>
           <div class="font-zh text-2xl sm:text-3xl font-bold text-ink mt-2">${currentQuizItem.hanzi}</div>
-          <div class="text-xs text-vermilion mt-1">${currentQuizItem.pinyin}</div>
+          <div class="pinyin-text text-xs text-vermilion mt-1">${currentQuizItem.pinyin}</div>
         `;
       } else if (mode === 'hanzi') {
         promptHTML = `
@@ -2468,7 +2851,7 @@
           ${options.map(opt => `
             <button onclick="submitQuizChoice('${opt.id}')" class="quiz-opt-btn btn-editorial p-3.5 rounded-xl bg-card border border-hairline hover:border-jade text-xs sm:text-sm font-semibold text-ink">
               ${mode === 'hanzi'
-                ? `<span class="font-zh text-base font-bold block">${opt.hanzi}</span><span class="text-vermilion text-xs">${opt.pinyin}</span>`
+                ? `<span class="font-zh text-base font-bold block">${opt.hanzi}</span><span class="pinyin-text text-vermilion text-xs">${opt.pinyin}</span>`
                 : mode === 'pinyin'
                   ? `<span class="text-vermilion font-semibold">${opt.pinyin}</span>`
                   : opt.meaning}
@@ -2498,19 +2881,30 @@
     }
 
     // ---------------------------------------------------------------------
-    // 9. NAVIGATION & INITIALIZATION
+    // 10. NAVIGATION & INITIALIZATION
     // ---------------------------------------------------------------------
     function switchTab(tabName) {
       const views = ['lexicon', 'grammar', 'chitchat', 'tones', 'strokes', 'exam'];
+      const titles = {
+        lexicon: '词库总览 · Spoken & Written Lexicon',
+        chitchat: '日常口语 · Everyday Friend Chat',
+        grammar: '造句语法手册 · 32 Rules & Sentence Drills',
+        tones: '声调与量词 · Pitch Contours & Classifiers',
+        strokes: '米字格临摹 · Calligraphy Stroke Studio',
+        exam: '考场自测 · 6,200+ Full-Corpus Examination'
+      };
       views.forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) el.classList.toggle('hidden', v !== tabName);
       });
 
+      const subLbl = document.getElementById('topActiveSectionLabel');
+      if (subLbl && titles[tabName]) subLbl.textContent = titles[tabName];
+
       document.querySelectorAll('.nav-pill').forEach(btn => {
         const active = btn.getAttribute('data-tab') === tabName;
-        btn.className = `nav-pill btn-editorial shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition inline-flex items-center gap-2 ${
-          active ? 'bg-vermilion text-card border-vermilionDark' : 'bg-card text-ink border-hairline hover:bg-parchment'
+        btn.className = `nav-pill btn-editorial w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold border flex items-center justify-between gap-2 ${
+          active ? 'bg-vermilion text-card border-vermilionDark' : 'bg-paper text-ink border-hairline hover:bg-parchment'
         }`;
       });
 
@@ -2527,6 +2921,8 @@
       document.getElementById('navTotalCount').textContent = totalFormatted;
       document.getElementById('vaultTotalBadge').textContent = `${totalFormatted} entries`;
       document.getElementById('footerVaultStat').textContent = `${totalFormatted} entries`;
+      const sbBadge = document.getElementById('sidebarVaultBadge');
+      if (sbBadge) sbBadge.textContent = `${totalFormatted} entries`;
 
       let rank = '童生 Apprentice';
       if (state.xp >= 1500) rank = '翰林 Grand Scholar';
@@ -2537,6 +2933,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      applyDisplayPreferences();
       document.getElementById('speedLabel').textContent = state.speechRate === 1.0 ? '1.0x' : '0.65x';
       updateHeaderStats();
       renderLexiconView();
@@ -2553,7 +2950,8 @@
     });
 
     window.addEventListener('resize', () => {
-      if (!document.getElementById('view-strokes').classList.contains('hidden')) {
+      const strokesEl = document.getElementById('view-strokes');
+      if (strokesEl && !strokesEl.classList.contains('hidden')) {
         setupStrokeCanvas();
       }
     });
